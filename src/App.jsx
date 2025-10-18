@@ -1,10 +1,124 @@
 import React, {useEffect, useRef} from "react";
 import { FaUser, FaShoppingBag, FaSearch } from "react-icons/fa";
-
+import gsap from "gsap";
+import SplitText from "gsap/SplitText";
 
 
 const App = () => {
- 
+  const botRef = useRef(null);
+  const fruitRef = useRef(null);
+  const fruit2Ref = useRef(null);
+  const fruit3Ref = useRef(null);
+  const fruit4Ref = useRef(null);
+  const fruit5Ref = useRef(null);
+  const fruit6Ref = useRef(null);
+  const textRef = useRef(null);
+  const text2Ref = useRef(null);
+  const h1Ref = useRef(null);
+
+  useEffect (() => {
+    gsap.fromTo(botRef.current, {
+      scale: 0.3, 
+      rotation: -25,
+       opacity: 0,
+        x: -300 
+      },{ 
+    scale: 1, 
+    rotation: 0, 
+    opacity: 2, 
+    x: 0, 
+    duration: 2.2, 
+    ease: "elastic.out(1.5, 0.4)"
+  });
+    
+
+    gsap.fromTo(fruitRef.current, {
+      opacity: 0},{
+      y: -50,             
+    opacity: 5,
+    duration: 3,
+    delay: 0.3,
+    ease: "bounce.out",
+           
+    transformOrigin: "center center",
+      
+    });
+
+     gsap.fromTo(fruit2Ref.current, {
+      opacity: 0},{
+      y: -5,             
+    opacity: 5,
+    duration: 3,
+    delay: 0.3,
+    ease: "bounce.out",
+    repeat: 0,         
+    yoyo: true,         
+    transformOrigin: "center center",
+      
+    });
+
+    gsap.to(fruit3Ref.current, {
+       scale: 1.2,              // 🔍 zoom (130%)
+      duration: 0.8,           // durée du zoom
+      ease: "power3.inOut",    // mouvement fluide
+      yoyo: true,              // revient à la taille d'origine
+      repeat: 1,              // boucle infinie (met 0 si tu veux qu'une fois)
+      transformOrigin: "center center", 
+    });
+
+     gsap.to(fruit4Ref.current, {
+       scale: 1.2,              // 🔍 zoom (130%)
+      duration: 1,           // durée du zoom
+      ease: "power3.inOut",    // mouvement fluide
+      yoyo: true,              // revient à la taille d'origine
+      repeat: 1,              // boucle infinie (met 0 si tu veux qu'une fois)
+      transformOrigin: "center center", 
+    });
+
+     gsap.to(fruit5Ref.current, {
+       scale: 1.2,              // 🔍 zoom (130%)
+      duration: 1.2,           // durée du zoom
+      ease: "power3.inOut",    // mouvement fluide
+      yoyo: true,              // revient à la taille d'origine
+      repeat: 1,              // boucle infinie (met 0 si tu veux qu'une fois)
+      transformOrigin: "center center", 
+    });
+
+     gsap.to(fruit6Ref.current, {
+       scale: 1.2,              // 🔍 zoom (130%)
+      duration: 1.4,           // durée du zoom
+      ease: "power3.inOut",    // mouvement fluide
+      yoyo: true,              // revient à la taille d'origine
+      repeat: 1,              // boucle infinie (met 0 si tu veux qu'une fois)
+      transformOrigin: "center center", 
+    });
+
+
+    gsap.fromTo(textRef.current, {
+      opacity: 0,
+    },{
+      opacity: 2,
+      y: 10,
+      duration: 3,
+      delay: 0.1,
+      ease: "power2.out",
+       
+    });
+
+    gsap.fromTo(text2Ref.current, {
+      opacity: 0,
+      
+    },{
+      opacity: 2,
+      y: 7,
+      duration: 3,
+      delay: 0.1,
+      ease: "power2.out",
+       
+    });
+    
+  }, []);
+  
 
 
   return (
@@ -23,7 +137,7 @@ const App = () => {
         
         <div className="flex items-center space-x-2">
           <img src="./image/Frame.png" alt="" className="w-10 " />
-          <h1  className="text-xl font-bold knewave-regular text-[#690073]">
+          <h1 ref={h1Ref} className="text-xl font-bold knewave-regular text-[#690073]">
             PURE <br /> JUICE
             
           </h1>
@@ -63,11 +177,11 @@ const App = () => {
         
         <div className="relative flex justify-center items-center">
          
-          <span  className="absolute top-33 right-148 text-[#520C24] text-6xl inspiration-regular">
+          <span ref={text2Ref} className="absolute top-33 right-148 text-[#520C24] text-6xl inspiration-regular">
             Kiwi
           </span>
           <img src="./image/Vector 4.png" alt="" className='absolute bottom-99 top-49 right-145 '/>
-        <img  src="./image/Frame 1.png" alt="" className='size-[33%]'/>
+        <img ref={botRef} src="./image/Frame 1.png" alt="" className='size-[33%]'/>
         
         <img src="./image/Vector 6.png" alt="" className='absolute bottom-99 top-84 right-80 '/>
         
@@ -75,7 +189,7 @@ const App = () => {
           
 
           <img
-          
+          ref={fruit2Ref}
             src="./image/png 1.png"
             alt=""
             className="w-[350px] relative    -top-20 right-35"
@@ -83,7 +197,7 @@ const App = () => {
 
           
           <img
-          
+          ref={fruitRef}
             src="./image/pngw 1.png"
             alt=""
             className="absolute bottom-0 -left-35 w-[340px]"
@@ -91,7 +205,7 @@ const App = () => {
         </div>
 
         
-        <div className="lg:w-1/2 text-center lg:text-left space-y-1  mt-10 lg:mt-0 ">
+        <div ref={textRef} className="lg:w-1/2 text-center lg:text-left space-y-1  mt-10 lg:mt-0 ">
           <h2 className="text-4xl font-bold text-black">
             Refresh Your Day with
           </h2>
@@ -106,10 +220,10 @@ const App = () => {
 
           
           <div className="flex justify-center lg:justify-start space-x-6 mt-8">
-            <img src="./image/Component 1.png" alt="Orange" className="w-20" />
-            <img src="./image/Component 2.png" alt="Plum" className="w-20" />
-            <img src="./image/Component 3.png" alt="Kiwi" className="w-20" />
-            <img src="./image/Component 4.png" alt="Strawberry" className="w-20" />
+            <img ref={fruit3Ref} src="./image/Component 1.png" alt="Orange" className="w-20" />
+            <img ref={fruit4Ref} src="./image/Component 2.png" alt="Plum" className="w-20" />
+            <img ref={fruit5Ref} src="./image/Component 3.png" alt="Kiwi" className="w-20" />
+            <img ref={fruit6Ref} src="./image/Component 4.png" alt="Strawberry" className="w-20" />
           </div>
 
          
